@@ -1,0 +1,112 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "ABCD",
+        "formDescription": "abcd form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b1aa76d5-b09d-4771-894a-feabbf5ee8fa",
+      "name": "On form submission",
+      "webhookId": "5561be0f-c7ae-4779-b9ac-3dc3a6e3b2c4"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "14TQc5NTJmi27yd8hZiX8n9TDLWYopyn5mX5KZ6LBseM",
+          "mode": "list",
+          "cachedResultName": "n8ndocker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TQc5NTJmi27yd8hZiX8n9TDLWYopyn5mX5KZ6LBseM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TQc5NTJmi27yd8hZiX8n9TDLWYopyn5mX5KZ6LBseM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "66bac7d0-8d2c-402b-9207-a76fd1695049",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nDPE18ibXR37dFP9",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d08e1930-607f-499c-992d-444701481fd7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e705bb7831d5dd24b0c31caa0714beaba65a2247f34ec176ea3b3438e27ea5b8"
+  },
+  "nodeGroups": [],
+  "id": "EyumSs7xXKhvzj65",
+  "tags": []
+}
